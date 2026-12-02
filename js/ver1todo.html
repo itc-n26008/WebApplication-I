@@ -1,0 +1,56 @@
+
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>ToDo リスト</title>
+  </head>
+  <body>
+    <h1>ToDo リスト</h1>
+    <input type="text" id="new-task" placeholder="新しいタスクを入力" />
+    <button onclick="addTodo()">タスクを追加</button>
+    <ul id="task-list"></ul>
+
+    <script>
+      let todoList = [];
+
+      function addTodo() {
+        const input = document.getElementById("new-task");
+
+        if (input.value.trim() === "") {
+          alert("タスクを入力してください");
+          return;
+        }
+
+        todoList.push({ text: input.value, completed: false });
+        input.value = "";
+        renderTodoList();
+      }
+
+      function renderTodoList() {
+        const taskList = document.getElementById("task-list");
+        taskList.innerHTML = "";
+
+        todoList.forEach((todo, index) => {
+          const li = document.createElement("li");
+          li.innerHTML = `
+            <input type="checkbox" ${todo.completed ? "checked" : ""} onclick="toggleComplete(${index})">
+            ${todo.text}
+            <button onclick="deleteTodo(${index})">削除</button>
+          `;
+          taskList.appendChild(li);
+        });
+      }
+
+      const toggleComplete = (index) => {
+        todoList[index].completed = !todoList[index].completed;
+        renderTodoList();
+      };
+
+      const deleteTodo = (index) => {
+        todoList.splice(index, 1);
+        renderTodoList();
+      };
+    </script>
+  </body>
+</html>

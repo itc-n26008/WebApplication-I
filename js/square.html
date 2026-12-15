@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <title>図形描画アプリケーション</title>
+  </head>
+  <body>
+    <h1>図形描画アプリケーション</h1>
+    <canvas
+      id="canvas"
+      width="500"
+      height="500"
+      style="border: 1px solid #000000"
+    ></canvas>
+    <script>
+      // 図形の基本クラス
+      class Shape {
+        constructor(x, y, color) {
+          this.x = x;
+          this.y = y;
+          this.color = color;
+        }
+        draw(ctx) {
+          // サブクラスでオーバーライドされる
+        }
+      }
+
+      class Circle extends Shape {
+        constructor(x, y, radius, color) {
+          super(x, y, color);
+          this.radius = radius;
+        }
+        draw(ctx) {
+          ctx.beginPath();
+          ctx.arc(this.x, this.y, this.radius, 0, 2 * Math.PI);
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+
+      class Rectangle extends Shape {
+        constructor(x, y, width, height, color) {
+          super(x, y, color);
+          this.width = width;
+          this.height = height;
+        }
+        draw(ctx) {
+          ctx.fillStyle = this.color;
+          ctx.fillRect(this.x, this.y, this.width, this.height);
+        }
+      }
+
+      class Triangle extends Shape {
+        constructor(x, y, base, height, color) {
+          super(x, y, color);
+          this.base = base;
+          this.height = height;
+        }
+        draw(ctx) {
+          ctx.beginPath();
+          ctx.moveTo(this.x, this.y);
+          ctx.lineTo(this.x + this.base / 2, this.y + this.height);
+          ctx.lineTo(this.x - this.base / 2, this.y + this.height);
+          ctx.closePath();
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        }
+      }
+
+      const canvas = document.getElementById("canvas");
+      const ctx = canvas.getContext("2d");
+
+      const shapes = [
+        new Circle(100, 100, 50, "red"),
+        new Rectangle(200, 200, 100, 50, "blue"),
+        new Triangle(300, 300, 80, 60, "green"),
+      ];
+
+      // shapes配列の中身が何であっても、同じ shape.draw(ctx) で呼び出せる
+      shapes.forEach((shape) => shape.draw(ctx));
+    </script>
+  </body>
+</html>
